@@ -24,4 +24,5 @@
 ; The licences go with the SIS, so a copy passed on alone still carries them
 "readme.txt" - "!:\System\Apps\Pulina\readme.txt"
 "LICENSE.txt" - "!:\System\Apps\Pulina\LICENSE.txt"
+"NOTICE.txt" - "!:\System\Apps\Pulina\NOTICE.txt"
 "BEARSSL.TXT" - "!:\System\Apps\Pulina\BEARSSL.TXT"

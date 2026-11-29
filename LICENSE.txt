@@ -20,20 +20,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-
-Parts by others, under their own licences
------------------------------------------
-BearSSL 0.6 (PulinaTls.exe, and tools\dl\bearssl in the source)
-    Copyright (c) 2016 Thomas Pornin. MIT License, see BEARSSL.TXT.
-
-Twemoji 16.0.1 graphics (emoji.dat)
-    Copyright (c) Twitter, Inc. and other contributors.
-    https://github.com/jdecked/twemoji
-    Licensed under CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
-    Changes: 171 of the pictures, scaled to 16x16 and packed into one file by
-    tools\make_emoji.py; the phone shrinks them again to the font's height.
-
-The TLS root certificates in anchors.c (ISRG Root X1, ISRG Root X2, Let's
-Encrypt Root YE) are public keys published by the Internet Security Research
-Group.

@@ -182,10 +182,11 @@ BUILD (on a Windows 2000 VM with the Series 80 v2.0 SDK)
 
 
 LICENCE
-  Pulina9500 is under the MIT License, like pulina-app (see LICENSE.txt). BearSSL is
-  Thomas Pornin's, MIT License (BEARSSL.TXT). The emoji are Twemoji 16.0.1 graphics,
-  (c) Twitter, Inc. and other contributors, CC-BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/), scaled and packed into emoji.dat.
+  Pulina9500 is under the MIT License, like pulina-app (see LICENSE.txt). The parts
+  by others are listed in NOTICE.txt. BearSSL is Thomas Pornin's, MIT License
+  (BEARSSL.TXT). The emoji are Twemoji 16.0.1 graphics, (c) Twitter, Inc. and other
+  contributors, CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/), scaled and
+  packed into emoji.dat.
 
   Thanks: Rolle Laukkarinen (Pulina and Lobby), Thomas Pornin (BearSSL), the Twemoji
   makers, and #pulina.

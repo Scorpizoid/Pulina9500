@@ -1,7 +1,8 @@
 # make_release.py - packs a Pulina9500 release into ..\release\:
 #   Pulina9500-<version>-src.zip   the source, buildable as it is (BearSSL 0.6's inc\ and
 #                                  src\ go in, where PulinaTls.mmp looks for them)
-#   Pulina9500-<version>.zip       Pulina.sis + readme.txt + LICENSE.txt + BEARSSL.TXT
+#   Pulina9500-<version>.zip       Pulina.sis + readme.txt + LICENSE.txt + NOTICE.txt +
+#                                  BEARSSL.TXT
 # Pulina.sis itself is built on the VM (makesis Pulina.pkg, see readme.txt); copy it into
 # release\ first, or only the source zip is made. Left out: the Twemoji PNGs
 # (emoji.dat, made from them, goes in), the BearSSL tarball, its tests and tools, and
@@ -18,7 +19,7 @@ version = args[0] if args else '1.0'
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 out = os.path.join(root, 'release')
 
-LICENCES = ['readme.txt', 'LICENSE.txt', 'BEARSSL.TXT']
+LICENCES = ['readme.txt', 'LICENSE.txt', 'NOTICE.txt', 'BEARSSL.TXT']
 TREES = ['epocc', 'tests', 'tools']
 BEARSSL = os.path.join('tools', 'dl', 'bearssl', 'bearssl-0.6')
 BEARSSL_KEEP = ['LICENSE.txt', 'README.txt', 'inc', 'src']

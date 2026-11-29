@@ -70,7 +70,7 @@ sh tests/fetch.sh           # the history from the real chat.pulina.fi
 
 ## Licence
 
-MIT, like pulina-app: see [LICENSE.txt](LICENSE.txt).
+MIT, like pulina-app: see [LICENSE.txt](LICENSE.txt). The parts by others are listed in [NOTICE.txt](NOTICE.txt).
 
 - BearSSL is Thomas Pornin's, also MIT ([BEARSSL.TXT](BEARSSL.TXT)).
 - The emoji are [Twemoji](https://github.com/jdecked/twemoji) 16.0.1 graphics, © Twitter, Inc. and other contributors, under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were scaled and packed into `emoji.dat`.
