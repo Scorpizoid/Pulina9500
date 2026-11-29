@@ -1,0 +1,7 @@
+// Bld.inf
+// Component description file for Pulina - the #pulina IRC app for the Nokia 9500
+
+PRJ_MMPFILES
+
+Pulina.mmp
+PulinaTls.mmp

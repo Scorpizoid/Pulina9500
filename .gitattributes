@@ -1,10 +1,4 @@
-# Pulina's own files keep Pulina's version when Lobby is merged in.
-README.md merge=ours
-ui/brand.js merge=ours
-ui/brand.css merge=ours
-src-tauri/icons/default.txt merge=ours
-src-tauri/icons/icon.png merge=ours
-src-tauri/icons/icon.ico merge=ours
-src-tauri/icons/macos.png merge=ours
-PRIVACY.md merge=ours
-src-tauri/brand.json merge=ours
+# Pulina.pkg is UTF-16LE with a BOM, as makesis wants it: never convert it
+*.pkg binary
+*.dat binary
+*.bmp binary

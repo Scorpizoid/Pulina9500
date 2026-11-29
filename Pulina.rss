@@ -1,0 +1,55 @@
+// Pulina.rss
+// Resource file for Pulina - Series 80 v2.0 (Nokia 9500)
+// Labels are ASCII here; PulinaView.cpp sets the ones with umlauts at run time.
+
+NAME PULI
+
+#include <eikon.rh>
+#include <eikcore.rsg>
+#include "Pulina.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+
+RESOURCE TBUF { buf = "Pulina"; }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_pulina_menubar;
+    cba = r_pulina_cba;
+    }
+
+RESOURCE CBA r_pulina_cba
+    {
+    breadth = 80;
+    buttons =
+        {
+        CBA_BUTTON { id = EPulinaCmdReply; txt = "Vastaa"; },
+        CBA_BUTTON { id = EPulinaCmdReact; txt = "Reagoi"; },
+        CBA_BUTTON { id = EPulinaCmdPeople; txt = "Ihmiset"; },
+        CBA_BUTTON { id = EEikCmdExit; txt = "Sulje"; }
+        };
+    }
+
+RESOURCE MENU_BAR r_pulina_menubar
+    {
+    titles =
+        {
+        MENU_TITLE { menu_pane = r_pulina_menu; txt = "Pulina"; }
+        };
+    }
+
+RESOURCE MENU_PANE r_pulina_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = EPulinaCmdReconnect; txt = "Yhdista uudelleen"; },
+        MENU_ITEM { command = EPulinaCmdNick; txt = "Vaihda nimimerkki"; },
+        MENU_ITEM { command = EPulinaCmdCloseChat; txt = "Sulje keskustelu"; },
+        MENU_ITEM { command = EPulinaCmdRules; txt = "Saannot"; },
+        MENU_ITEM { command = EPulinaCmdFontSmaller; txt = "Pienempi teksti"; },
+        MENU_ITEM { command = EPulinaCmdFontBigger; txt = "Suurempi teksti"; },
+        MENU_ITEM { command = EPulinaCmdTheme; txt = "Vaalea ulkoasu"; },
+        MENU_ITEM { command = EPulinaCmdAbout; txt = "Tietoja"; },
+        MENU_ITEM { command = EEikCmdExit; txt = "Sulje"; }
+        };
+    }

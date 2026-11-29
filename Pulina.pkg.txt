@@ -1,0 +1,27 @@
+; Pulina.pkg - SIS package for the Nokia 9500 / 9300 (Series 80 v2.0)
+;
+; Build first (on the VM, in \Pulina9500):  bldmake bldfiles, abld build armi urel
+; then, from this folder:  makesis Pulina.pkg
+;
+; This .txt is the editable master. The real Pulina.pkg is UTF-16LE + BOM + CRLF,
+; like the other projects. Regenerate after editing:
+;
+;     powershell -Command "[IO.File]::WriteAllText('Pulina.pkg', ((Get-Content -Raw 'Pulina.pkg.txt') -replace \"`r?`n\", \"`r`n\"), [Text.Encoding]::Unicode)"
+;
+; emoji.dat comes from tools\make_emoji.py --png (Twemoji, CC-BY 4.0). It is
+; optional: without it the emoji show as short text like (y) and <3.
+; pulina.ini is written by the app itself on the first join.
+;
+#{"Pulina"},(0x01000A2A),1,0,0
+;
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\release\armi\urel\Pulina.app" - "!:\System\Apps\Pulina\Pulina.app"
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\data\z\system\apps\Pulina\Pulina.rsc" - "!:\System\Apps\Pulina\Pulina.rsc"
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\data\z\system\apps\Pulina\Pulina.aif" - "!:\System\Apps\Pulina\Pulina.aif"
+"\Symbian\7.0s\S80_DP2_0_SDK\epoc32\release\armi\urel\PulinaTls.exe" - "!:\System\Apps\Pulina\PulinaTls.exe"
+"rules.txt" - "!:\System\Apps\Pulina\rules.txt"
+"emoji.dat" - "!:\System\Apps\Pulina\emoji.dat"
+;
+; The licences go with the SIS, so a copy passed on alone still carries them
+"readme.txt" - "!:\System\Apps\Pulina\readme.txt"
+"LICENSE.txt" - "!:\System\Apps\Pulina\LICENSE.txt"
+"BEARSSL.TXT" - "!:\System\Apps\Pulina\BEARSSL.TXT"

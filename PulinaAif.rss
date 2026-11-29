@@ -1,0 +1,20 @@
+// PulinaAif.rss
+//
+// Builds Pulina.aif (the "AIF" line in Pulina.mmp): the caption and icon the
+// Desk shows. app_uid must match UID3 in Pulina.mmp.
+
+#include <aiftool.rh>
+
+RESOURCE AIF_DATA
+	{
+	app_uid = 0x01000A2A;
+	num_icons = 2; // 64x50 + 25x20, each with its mask (see the AIF line in Pulina.mmp)
+	caption_list =
+		{
+		CAPTION { code=ELangEnglish; caption="Pulina"; },
+		CAPTION { code=ELangFinnish; caption="Pulina"; }
+		};
+	hidden = KAppNotHidden;
+	embeddability = KAppNotEmbeddable;
+	newfile = KAppDoesNotSupportNewFile;
+	}

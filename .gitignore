@@ -1,4 +1,26 @@
-/target/
-/src-tauri/gen/
-/tools/__pycache__/
-/node_modules/
+# Built, packed or copied back from the phone: not source
+release/
+*.o
+*.a
+*.obj
+*.exe
+*.sis
+*.pyc
+__pycache__/
+pulina.ini
+history.json
+history.log
+history.req
+
+# Downloads. Of them only BearSSL 0.6's licence, readme, inc\ and src\ are kept,
+# because PulinaTls.mmp builds from them. The Twemoji PNGs are left out:
+# emoji.dat, made from them, is in the root.
+/tools/dl/*
+!/tools/dl/bearssl/
+/tools/dl/bearssl/*
+!/tools/dl/bearssl/bearssl-0.6/
+/tools/dl/bearssl/bearssl-0.6/*
+!/tools/dl/bearssl/bearssl-0.6/LICENSE.txt
+!/tools/dl/bearssl/bearssl-0.6/README.txt
+!/tools/dl/bearssl/bearssl-0.6/inc/
+!/tools/dl/bearssl/bearssl-0.6/src/

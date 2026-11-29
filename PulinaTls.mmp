@@ -1,0 +1,110 @@
+// PulinaTls.mmp
+// Series 80 v2.0 (Nokia 9500 / 9300) - PulinaTls.exe, the history fetch for Pulina.app.
+// An EXE because BearSSL's const tables of function pointers are writable data to the
+// SDK's GCC 2.9, which an app DLL can't have (petran: "Dll has initialised data").
+
+TARGET        PulinaTls.exe
+TARGETTYPE    exe
+
+// BearSSL's deepest path (a P-384 signature check) needs about 5 KB of stack;
+// the fetch allocates ~180 KB (BearSSL's context and the answer)
+EPOCSTACKSIZE 0x8000
+EPOCHEAPSIZE  0x10000 0x100000
+
+SOURCEPATH    .
+SOURCE        PulinaTls.cpp
+SOURCE        pulhttps.c
+SOURCE        anchors.c
+
+// The C library BearSSL needs (memcpy & co.), and its headers for the SDK's GCC 2.9;
+// epocc\stdint.h also sets BearSSL's switches for a 32-bit ARM with no OS help
+SOURCEPATH    epocc
+SOURCE        epocc.c
+
+// BearSSL 0.6 (bearssl.org, MIT), only the files the fetch uses:
+// tools\bearssl_files.sh lists them, tools\make_mmp.py writes them here
+// BearSSL begin
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\codec
+SOURCE        ccopy.c
+SOURCE        dec32be.c
+SOURCE        dec64be.c
+SOURCE        enc32be.c
+SOURCE        enc64be.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\ec
+SOURCE        ec_all_m31.c
+SOURCE        ec_c25519_m31.c
+SOURCE        ec_p256_m31.c
+SOURCE        ec_prime_i31.c
+SOURCE        ec_secp256r1.c
+SOURCE        ec_secp384r1.c
+SOURCE        ec_secp521r1.c
+SOURCE        ecdsa_atr.c
+SOURCE        ecdsa_i31_bits.c
+SOURCE        ecdsa_i31_vrfy_asn1.c
+SOURCE        ecdsa_i31_vrfy_raw.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\hash
+SOURCE        ghash_ctmul32.c
+SOURCE        multihash.c
+SOURCE        sha2big.c
+SOURCE        sha2small.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\int
+SOURCE        i31_add.c
+SOURCE        i31_bitlen.c
+SOURCE        i31_decmod.c
+SOURCE        i31_decode.c
+SOURCE        i31_encode.c
+SOURCE        i31_fmont.c
+SOURCE        i31_iszero.c
+SOURCE        i31_modpow.c
+SOURCE        i31_modpow2.c
+SOURCE        i31_montmul.c
+SOURCE        i31_muladd.c
+SOURCE        i31_ninv31.c
+SOURCE        i31_rshift.c
+SOURCE        i31_sub.c
+SOURCE        i31_tmont.c
+SOURCE        i32_div32.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\mac
+SOURCE        hmac.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\rand
+SOURCE        hmac_drbg.c
+SOURCE        sysrng.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\rsa
+SOURCE        rsa_i31_pkcs1_vrfy.c
+SOURCE        rsa_i31_pub.c
+SOURCE        rsa_pkcs1_sig_unpad.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\ssl
+SOURCE        prf.c
+SOURCE        prf_sha256.c
+SOURCE        prf_sha384.c
+SOURCE        ssl_client.c
+SOURCE        ssl_engine.c
+SOURCE        ssl_hs_client.c
+SOURCE        ssl_rec_chapol.c
+SOURCE        ssl_rec_gcm.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\symcipher
+SOURCE        aes_ct.c
+SOURCE        aes_ct_ctr.c
+SOURCE        aes_ct_enc.c
+SOURCE        chacha20_ct.c
+SOURCE        poly1305_ctmul32.c
+SOURCEPATH    tools\dl\bearssl\bearssl-0.6\src\x509
+SOURCE        x509_minimal.c
+// BearSSL end
+
+SOURCEPATH    .
+
+USERINCLUDE   .
+USERINCLUDE   tools\dl\bearssl\bearssl-0.6\inc
+USERINCLUDE   tools\dl\bearssl\bearssl-0.6\src
+SYSTEMINCLUDE epocc
+SYSTEMINCLUDE \epoc32\include
+
+#ifndef WINS
+LIBRARY       egcc.lib
+#endif
+LIBRARY       euser.lib
+LIBRARY       efsrv.lib
+LIBRARY       esock.lib
+LIBRARY       insock.lib
+LIBRARY       commdb.lib

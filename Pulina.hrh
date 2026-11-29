@@ -1,0 +1,19 @@
+// Pulina.hrh - command ids shared by Pulina.rss and the C++ code
+
+enum TPulinaCommand
+    {
+    EPulinaCmdReply = 0x6100,
+    EPulinaCmdReact,
+    EPulinaCmdPeople,
+    EPulinaCmdJoin,
+    EPulinaCmdRulesDone,
+    EPulinaCmdReconnect,
+    EPulinaCmdNick,
+    EPulinaCmdCloseChat,
+    EPulinaCmdRules,
+    EPulinaCmdTheme,
+    EPulinaCmdFontSmaller,
+    EPulinaCmdFontBigger,
+    EPulinaCmdAbout,
+    EPulinaCmdNone
+    };
